@@ -1,0 +1,31 @@
+.bullet-chat-container {
+    position: absolute;
+    height: 30px;
+    line-height: 30px;
+    top: var(--top);
+    left: -15%;
+    color: var(--main-color);
+    font-size: 14px;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+    z-index: 1;
+    border-radius: 100px;
+    padding: 0 10px;
+
+    animation: slideRight var(--duration) linear var(--delay) both;
+}
+
+.bullet-chat-container:hover {
+    background-color: #dddddd88;
+    animation-play-state: paused;
+}
+
+@keyframes slideRight {
+    from {
+        transform: translateX(min(-10vw, calc(var(--left) - 10vw)));
+    }
+    to {
+        transform: translateX(110vw);
+    }
+}

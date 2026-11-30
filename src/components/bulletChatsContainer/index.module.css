@@ -1,0 +1,9 @@
+.bullet-chats-container {
+    width: 90%;
+    height: 40vh;
+    position: absolute;
+    top: 15vh;
+    background-color: var(--translucent-main-purple);
+    border-radius: 20px;
+    overflow: hidden;
+}

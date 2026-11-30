@@ -1,0 +1,24 @@
+* {
+    transition: color 0.75s ease-in-out, background-color 0.75s ease-in-out, border-color 0.75s ease-in-out;
+}
+
+#root {
+    width: 100%;
+    min-height: 100vh;
+
+    --main-color: #333333;
+
+    --main-purple: #6e25a9;
+    --translucent-main-purple: #6e25a925;
+}
+
+html[data-theme='dark'] #root {
+    --main-color: white;
+
+    --main-purple: #9e6eea;
+    --translucent-main-purple: #9e6eea33;
+}
+
+body {
+    margin: 0;
+}
