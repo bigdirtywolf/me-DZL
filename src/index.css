@@ -1,4 +1,5 @@
-* {
+#root.theme-transition,
+#root.theme-transition * {
     transition: color 0.75s ease-in-out, background-color 0.75s ease-in-out, border-color 0.75s ease-in-out;
 }
 
@@ -7,16 +8,24 @@
     min-height: 100vh;
 
     --main-color: #333333;
+    --anti-main-color: white;
 
     --main-purple: #6e25a9;
     --translucent-main-purple: #6e25a925;
+
+    --menu-background: white;
+    --menu-item-highlight: #ccc;
 }
 
 html[data-theme='dark'] #root {
     --main-color: white;
+    --anti-main-color: #333333;
 
     --main-purple: #9e6eea;
     --translucent-main-purple: #9e6eea33;
+
+    --menu-background: rgb(67, 67, 67);
+    --menu-item-highlight: white;
 }
 
 body {

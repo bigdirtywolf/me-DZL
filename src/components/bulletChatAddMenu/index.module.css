@@ -1,0 +1,35 @@
+.menu-container {
+    position: fixed;
+    left: var(--x);
+    top: var(--y);
+    width: 100px;
+    background-color: var(--menu-background);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 100;
+}
+
+.menu-item-container {
+    width: 100%;
+}
+
+.menu-item {
+    width: 100%;
+    font-size: 12px;
+    color: var(--main-color);
+    text-align: center;
+}
+
+.menu-item:hover {
+    background-color: var(--menu-item-highlight);
+    color: var(--anti-main-color);
+}
+
+.menu-divider {
+    width: 100%;
+    border: none;
+    border-top: 1px solid var(--main-color);
+    opacity: 0.2;
+    margin: 0;
+}

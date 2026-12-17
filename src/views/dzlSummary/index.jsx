@@ -9,12 +9,15 @@ import dzlSummaryCss from './index.module.css'
 import backgroundImage from '../../assets/background.jpg'
 import backgroundImage2 from '../../assets/background2.jpg'
 import BulletChatsContainer from "../../components/bulletChatsContainer";
+import BulletChatAddMenu from "../../components/bulletChatAddMenu";
 
 
 export default function DzlSummary() {
     const [isTransitioning, setIsTransitioning] = useState(false)
 
     const [ bulletChats, setBulletChats ] = useState([])
+
+    const [ bulletChatsMenu, setBulletChatsMenu ] = useState({x: 0, y: 0, visiable: false})
 
     const [scrollY, setScrollY] = useState(0)
 
@@ -25,6 +28,24 @@ export default function DzlSummary() {
     const isAtTop = Math.max(0, 1 - scrollY / 100) === 0
 
     const currentTheme = useSelector(state => state.theme.theme)
+
+    useEffect(() => {
+        if (!bulletChatsMenu.visiable) return
+
+        const closeMenu = () => {
+            setBulletChatsMenu(prev => ({ ...prev, visiable: false }))
+        }
+        const onKeyDown = (e) => {
+            if (e.key === 'Escape') closeMenu()
+        }
+
+        window.addEventListener('click', closeMenu)
+        window.addEventListener('keydown', onKeyDown)
+        return () => {
+            window.removeEventListener('click', closeMenu)
+            window.removeEventListener('keydown', onKeyDown)
+        }
+    }, [bulletChatsMenu.visiable])
 
     useEffect(() => {
         const handleScroll = () => {
@@ -91,7 +112,7 @@ export default function DzlSummary() {
                 <Tooltip content="切换背景">
                     <Switch size='2' color="purple" checked={ backgroundSwitchState } onCheckedChange={ switchBackground } />
                 </Tooltip>
-                <Tooltip content="切换主题">
+                <Tooltip content={ '切换主题至' + (currentTheme === 'light' ? '夜间' : '日间') + '主题' }>
                     {
                         currentTheme === 'light' ? (
                             <MoonIcon color={ 'var(--main-color)' } onClick={ () => store.dispatch({
@@ -109,7 +130,17 @@ export default function DzlSummary() {
                 </Tooltip>
             </div>
 
-            <BulletChatsContainer bulletChats={ bulletChats } />
+            <BulletChatsContainer bulletChats={ bulletChats } onRightClick={ (e) => {
+                setBulletChatsMenu({
+                    x: e.clientX,
+                    y: e.clientY,
+                    visiable: true,
+                })
+            } } />
+
+            {
+                bulletChatsMenu.visiable && <BulletChatAddMenu x={ bulletChatsMenu.x } y={ bulletChatsMenu.y } ></BulletChatAddMenu>
+            }
 
             <div className={ dzlSummaryCss['content'] }>
                 <div className={ dzlSummaryCss['hole'] } aria-hidden="true" style={ {

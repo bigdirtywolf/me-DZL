@@ -3,7 +3,7 @@ import { useState, useEffect, useCallback, useRef } from 'react';
 import BulletChat from '../bulletChat'
 import bulletChatsContainerCss from './index.module.css'
 
-export default function BulletChatsContainer({ bulletChats = [] }) {
+export default function BulletChatsContainer({ bulletChats = [], onRightClick }) {
     const [layoutData, setLayoutData] = useState([]);
     const [playCount, setPlayCount] = useState(0);
 
@@ -12,6 +12,11 @@ export default function BulletChatsContainer({ bulletChats = [] }) {
     const timerRef = useRef(null);
     const remainingTimeRef = useRef(0);
     const maxTimeRef = useRef(0);
+
+    const handleContextMenu = (e) => {
+        e.preventDefault()
+        onRightClick?.(e)
+    }
 
     const generateLayout = useCallback(() => {
         if(!bulletChats || bulletChats.length === 0) {
@@ -91,9 +96,11 @@ export default function BulletChatsContainer({ bulletChats = [] }) {
 
     return (
         <
-            div className={ bulletChatsContainerCss['bullet-chats-container'] }
+            div
+            className={ bulletChatsContainerCss['bullet-chats-container'] }
             onMouseEnter={ () => setIsHovered(true) }
             onMouseLeave={ () => setIsHovered(false) }
+            onContextMenu={ handleContextMenu }
         >
             {
                 layoutData.map((item) => (
